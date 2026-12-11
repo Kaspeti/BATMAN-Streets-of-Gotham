@@ -1,14 +1,16 @@
-import { AUTO, Types, Game } from 'phaser';
+import { AUTO, Types, Game, Scale } from 'phaser';
 import scenes from './scenes';
 
 const config = {
   type: AUTO,
   parent: 'game-container',
-  title: 'Batman: Streets of Gotham',
+  title: 'Белоконь: Операция «Багажник»',
   backgroundColor: '#192424',
   autoFocus: true,
   width: 800,
   height: 600,
+  pixelArt: true,
+  scale: { mode: Scale.FIT, autoCenter: Scale.CENTER_BOTH },
   physics: {
     default: 'arcade',
     arcade: {
