@@ -250,5 +250,49 @@ export function createInputKeys(scene: Phaser.Scene): {
     FOUR: Input.Keyboard.KeyCodes.FOUR,
   }) as { [key: string]: Input.Keyboard.Key };
 
+  // Touch input shares the original keyboard state machine.
+  if (navigator.maxTouchPoints > 0) {
+    scene.input.addPointer(Math.max(0, 4 - scene.input.manager.pointersTotal));
+    const controls = [
+      { label: '◀', x: 54, y: 540, key: cursors.left },
+      { label: '▶', x: 150, y: 540, key: cursors.right },
+      { label: 'ПРЫЖОК', x: 740, y: 540, key: cursors.up },
+      { label: 'УДАР', x: 635, y: 540, key: keys.ONE },
+      { label: '↓', x: 54, y: 445, key: cursors.down },
+    ];
+    const held = new Map<number, Input.Keyboard.Key>();
+    const release = (pointer: Phaser.Input.Pointer) => {
+      const key = held.get(pointer.id);
+      held.delete(pointer.id);
+      if (key && !Array.from(held.values()).includes(key)) key.isDown = false;
+    };
+    const reset = () => {
+      held.forEach(key => { key.isDown = false; });
+      held.clear();
+    };
+    for (const control of controls) {
+      const button = scene.add.circle(control.x, control.y, 43, 0x171717, 0.65)
+        .setStrokeStyle(2, 0xe7bd79).setScrollFactor(0).setDepth(10000)
+        .setInteractive();
+      scene.add.text(control.x, control.y, control.label, {
+        fontSize: '17px', color: '#ffffff'
+      }).setOrigin(0.5).setScrollFactor(0).setDepth(10001);
+      button.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+        release(pointer);
+        held.set(pointer.id, control.key);
+        control.key.isDown = true;
+      });
+      button.on('pointerout', release);
+    }
+    scene.input.on('pointerup', release);
+    scene.input.on('pointerupoutside', release);
+    window.addEventListener('blur', reset);
+    scene.events.once('shutdown', () => {
+      reset();
+      window.removeEventListener('blur', reset);
+      scene.input.off('pointerup', release);
+      scene.input.off('pointerupoutside', release);
+    });
+  }
   return { cursors, keys };
 }
