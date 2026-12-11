@@ -16,20 +16,20 @@ export default class LevelSelect extends Scene {
     const { width, height } = this.cameras.main;
 
     // Background
-    this.cameras.main.setBackgroundColor('#0f0f23');
+    this.cameras.main.setBackgroundColor('#191c17');
 
     // Title
     this.add
-      .text(width / 2, 40, 'STREETS OF GOTHAM', {
+      .text(width / 2, 40, 'ОПЕРАЦИЯ «БАГАЖНИК»', {
         fontSize: '28px',
-        color: '#ffcc00',
+        color: '#eac88d',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
 
     // Subtitle
     this.add
-      .text(width / 2, 75, 'Select an episode', {
+      .text(width / 2, 75, 'Выберите главу', {
         fontSize: '14px',
         color: '#888888',
       })
@@ -48,7 +48,7 @@ export default class LevelSelect extends Scene {
       const x = startX + col * colWidth;
       const y = startY + row * rowHeight;
 
-      const label = `EP. ${level.episode} \u2014 ${level.title}`;
+      const label = `Гл. ${level.episode} \u2014 ${level.title}`;
 
       new Button({
         scene: this,
@@ -58,7 +58,7 @@ export default class LevelSelect extends Scene {
         width: 340,
         height: 80,
         fontSize: '16px',
-        bgColor: 0x1a2a3a,
+        bgColor: 0x382d20,
         onClick: () => {
           this.scene.start('EpisodeIntro', { levelId });
         },
@@ -68,7 +68,7 @@ export default class LevelSelect extends Scene {
       this.add
         .text(x - 140, y - 15, `${level.episode}`, {
           fontSize: '32px',
-          color: '#ffcc00',
+          color: '#eac88d',
           fontStyle: 'bold',
         })
         .setOrigin(0.5)
@@ -80,7 +80,7 @@ export default class LevelSelect extends Scene {
       scene: this,
       x: width / 2,
       y: height - 45,
-      text: 'BACK TO MENU',
+      text: 'В ГЛАВНОЕ МЕНЮ',
       width: 200,
       height: 40,
       fontSize: '14px',
