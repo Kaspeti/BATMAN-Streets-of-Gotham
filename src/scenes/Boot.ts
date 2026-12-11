@@ -17,20 +17,20 @@ export default class Boot extends Scene {
     const centerY = height / 2;
 
     // Background
-    this.cameras.main.setBackgroundColor('#192424');
+    this.cameras.main.setBackgroundColor('#24241e');
 
     // Title text
     this.add
-      .text(centerX, centerY - 60, 'BATMAN: STREETS OF GOTHAM', {
+      .text(centerX, centerY - 60, 'БЕЛОКОНЬ: ОПЕРАЦИЯ «БАГАЖНИК»', {
         fontSize: '24px',
-        color: '#ffcc00',
+        color: '#eac88d',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
 
-    // "Loading..." text
+    // "Загрузка..." text
     const loadingText = this.add
-      .text(centerX, centerY + 40, 'Loading...', {
+      .text(centerX, centerY + 40, 'Загрузка...', {
         fontSize: '14px',
         color: '#ffffff',
       })
@@ -48,17 +48,17 @@ export default class Boot extends Scene {
 
     // Progress bar fill
     const progressBar = this.add
-      .rectangle(barX, barY, 0, barHeight, 0xffcc00)
+      .rectangle(barX, barY, 0, barHeight, 0xeac88d)
       .setOrigin(0, 0);
 
     // Update progress bar as assets load
     this.load.on('progress', (value: number) => {
       progressBar.width = barWidth * value;
-      loadingText.setText(`Loading... ${Math.round(value * 100)}%`);
+      loadingText.setText(`Загрузка... ${Math.round(value * 100)}%`);
     });
 
     this.load.on('complete', () => {
-      loadingText.setText('Ready!');
+      loadingText.setText('Готово!');
     });
 
     // No assets to preload in Boot itself — the menu scene loads its own.
