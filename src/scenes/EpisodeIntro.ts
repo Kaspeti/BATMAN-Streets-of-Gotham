@@ -9,7 +9,7 @@ import { LevelData } from '../systems/LevelLoader';
  *   1. Fade in "EPISODE N" in small gold caps
  *   2. Fade in the noir title in large italic text
  *   3. Typewriter narration lines one at a time
- *   4. Pulsing "PRESS SPACE" prompt when narration completes
+ *   4. Pulsing "КОСНИТЕСЬ ЭКРАНА ИЛИ НАЖМИТЕ ПРОБЕЛ" prompt when narration completes
  *
  * SPACE or click at any point skips directly to GameLevel.
  */
@@ -42,7 +42,7 @@ export default class EpisodeIntro extends Scene {
 
     // ---- Episode number ----
     const episodeText = this.add
-      .text(width / 2, height * 0.25, `EPISODE ${this.levelData.episode}`, {
+      .text(width / 2, height * 0.25, `ГЛАВА ${this.levelData.episode}`, {
         fontSize: '18px',
         color: '#d4a017',
         fontStyle: 'bold',
@@ -111,11 +111,11 @@ export default class EpisodeIntro extends Scene {
       cumulativeDelay += line.length * charDelay + linePause;
     });
 
-    // ---- "PRESS SPACE" prompt after narration ----
+    // ---- "КОСНИТЕСЬ ЭКРАНА ИЛИ НАЖМИТЕ ПРОБЕЛ" prompt after narration ----
     const promptDelay = cumulativeDelay + 500;
     const promptTimer = this.time.delayedCall(promptDelay, () => {
       const prompt = this.add
-        .text(width / 2, height - 60, 'PRESS SPACE', {
+        .text(width / 2, height - 60, 'КОСНИТЕСЬ ЭКРАНА ИЛИ НАЖМИТЕ ПРОБЕЛ', {
           fontSize: '14px',
           color: '#888888',
         })
